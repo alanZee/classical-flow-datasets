@@ -1,0 +1,237 @@
+{
+  "schema": "cavity-window05-v3",
+  "state": "FROZEN_BEFORE_QUALIFICATION",
+  "frozen_utc": "2026-11-07T13:10:26.541887+00:00",
+  "equations": "du/dt+u.grad(u)=-grad(p)+.01 Laplacian(u), divergence(u)=0",
+  "domain": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "rho": 1.0,
+  "nu": 0.01,
+  "force": [
+    0.0,
+    0.0
+  ],
+  "drag": 0.0,
+  "lid": 1.0,
+  "BC": "closed zero-normal all walls; no-slip stationary sides/bottom; top tangentiallid1 on open interval, singularcorners normalpriority",
+  "IC": {
+    "streamfunction": "sin(pi*x)^2*sin(pi*y)^2*(A+B*cos(pi*x))",
+    "A": [
+      0.035,
+      0.065
+    ],
+    "B": [
+      -0.01,
+      0.01
+    ],
+    "sampler": "numpy.default_rng(seed), PCG64; A uniform then B uniform",
+    "numpy": "1.26.4",
+    "split_seed_ids": {
+      "train": [
+        51000,
+        51001,
+        51002,
+        51003,
+        51004,
+        51005,
+        51006,
+        51007,
+        202611103000,
+        202611103001,
+        202611103002,
+        202611103003,
+        202611103004,
+        202611103005,
+        202611103006,
+        202611103007
+      ],
+      "val": [
+        52000,
+        52001,
+        52002,
+        52003,
+        202611103100,
+        202611103101,
+        202611103102,
+        202611103103
+      ],
+      "test": [
+        53000,
+        53001,
+        53002,
+        53003,
+        202611103200,
+        202611103201,
+        202611103202,
+        202611103203
+      ]
+    },
+    "calibration_corners": [
+      [
+        0.035,
+        -0.01
+      ],
+      [
+        0.035,
+        0.01
+      ],
+      [
+        0.065,
+        -0.01
+      ],
+      [
+        0.065,
+        0.01
+      ]
+    ],
+    "excluded_existing_center": [
+      0.05,
+      0.0
+    ]
+  },
+  "teacher": {
+    "source": "google/jax-cfd",
+    "commit": "abc66018ad8181834e42f7ec49f5bd575b2fcef7",
+    "api": "base.equations.semi_implicit_navier_stokes + advect_van_leer transparent closedflux wrapper + pre-Poisson velocityBC hook",
+    "vendor_unchanged": true,
+    "reference_n": 256,
+    "reference_dt": 5e-05,
+    "precision": "float64",
+    "pressure": "velocity-only; fastdiagonalization pseudoinverse zero-mode convention; no pressure label",
+    "wrapper_sha256": "8ffe63361e04499c6bc33a3928de902ce11c3acb2f14901ba584b60d58e64cc9"
+  },
+  "qualification": {
+    "configs": [
+      [
+        256,
+        0.0001
+      ],
+      [
+        256,
+        5e-05
+      ],
+      [
+        512,
+        5e-05
+      ]
+    ],
+    "grid": "256/512 same5e-5",
+    "time": "256 .0001/.00005",
+    "max_and_final_relative_uv": 0.001,
+    "denominator_floor": "1e-8sqrt(2*32*32)",
+    "stop_on_any_failure": true
+  },
+  "time": {
+    "warmup": 0.0,
+    "observe": [
+      0.0,
+      5.0
+    ],
+    "saved_dt": 0.01,
+    "nframes": 501,
+    "history": 2,
+    "first_target": 0.02,
+    "windows_per_trajectory": 499
+  },
+  "observation": {
+    "common_n": 32,
+    "operator": "Conservative MAC face average, retain coincident normal face location; no pointinterpolation or projection of labels",
+    "native_axes": "JAX[X,Y], upperfaces; lowernormal0 implicit",
+    "storage": "float64 physicalvelocity[N,T,2,33,33] Torch[Y,X], u[:32,:33],v[:33,:32]; ulastrow/vlastcol structural0",
+    "u_x": "i/32 i0..32",
+    "u_y": "(j+.5)/32 j0..31",
+    "v_x": "(i+.5)/32 i0..31",
+    "v_y": "j/32 j0..32",
+    "active_free_face_count": 1984,
+    "pressure_target": false
+  },
+  "normalization": "Single train-only physicalfreeface RMS over N,T,u/v, no mean shift; no test statistic used",
+  "resource_caps": {
+    "CPU_corehours": 48,
+    "threads": 2,
+    "wall_hours": 24,
+    "extra_disk_GiB": 3,
+    "GPU_hours": 0
+  },
+  "claim_boundary": "Generated new lowmodeRe100 cavity variant, not CFDBench/public benchmark; corner evidence is bounded, not mathematical guarantee overcontinuousICrange",
+  "TEST_predictions": "NOT_RUN",
+  "source_sha256": "dc32943aa10cbfa78ccc543490a489b683ab7c06d3afd65df54f24af0ffc04c3",
+  "parent_dataset": "0DATA/generated/cavity_small_v1",
+  "window_revision": "user froze0\u20135 from true initial state; .05/.025 originalmodule unstable, accepted.01; no TEST-informed choice",
+  "production_teacher_grid_fixed": 256,
+  "reused_reference_interval": [
+    4.0,
+    5.0
+  ],
+  "reference_usage_decision": {
+    "status": "ACCEPTED_WITH_STARTUP_REFERENCE_DISCREPANCY",
+    "authority": "root explicit decision after retained corner0 old threshold failure, before new model training",
+    "original_threshold_retained": 0.001,
+    "scope": "Finite grid differences, not rigorous error bounds; initial corner0 grid difference.5681% at.01 and below.1% after.08. Othercorners still compared; no test-informed selection.",
+    "stop_if_new_anomaly": "original temporal gate remains; spatial startup max over twice observed corner0 or peak outside first.1 triggers review",
+    "production_teacher": 256,
+    "teacher_dt": 5e-05
+  },
+  "expansion": {
+    "parent": "0DATA/generated/cavity_small_v1/window05_v3",
+    "original_IDs": {
+      "train": [
+        51000,
+        51001,
+        51002,
+        51003,
+        51004,
+        51005,
+        51006,
+        51007
+      ],
+      "val": [
+        52000,
+        52001,
+        52002,
+        52003
+      ],
+      "test": [
+        53000,
+        53001,
+        53002,
+        53003
+      ]
+    },
+    "new_IDs": {
+      "train": [
+        202611103000,
+        202611103001,
+        202611103002,
+        202611103003,
+        202611103004,
+        202611103005,
+        202611103006,
+        202611103007
+      ],
+      "val": [
+        202611103100,
+        202611103101,
+        202611103102,
+        202611103103
+      ],
+      "test": [
+        202611103200,
+        202611103201,
+        202611103202,
+        202611103203
+      ]
+    },
+    "original_test": "historically evaluated4, not newlyblind",
+    "new_test": "prefrozen4, no selection byprediction",
+    "seed_namespace": "rootapproved20261110 ICexpansion"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "families": [
+    {
+      "id": "periodic_gaussian_pair_t30_v2",
+      "T": 30,
+      "save_dt": 0.1,
+      "nframes": 301,
+      "first_target_time": 0.2,
+      "seed_ids": {
+        "train": [
+          21000,
+          21001,
+          21002,
+          21003,
+          21004,
+          21005,
+          21006,
+          21007,
+          21008,
+          21009,
+          21010,
+          21011,
+          21012,
+          21013,
+          21014,
+          21015
+        ],
+        "val": [
+          22000,
+          22001,
+          22002,
+          22003,
+          22004,
+          22005,
+          22006,
+          22007
+        ],
+        "test": [
+          23000,
+          23001,
+          23002,
+          23003,
+          23004,
+          23005,
+          23006,
+          23007
+        ],
+        "calibration": 771002
+      },
+      "IC": "Periodized A*exp(-r^2/a^2) plus gamma*A second core, centers midpoint\u00b1d/2*(cos(theta),sin(theta)); analytic periodic Fourier coefficients A*pi*a\u00b2/L\u00b2 exp(-a\u00b2|k|\u00b2/4)*sum(exp(-ik.c)); omega_hat(0)=0.",
+      "parameter_laws": {
+        "amplitude": [
+          0.9,
+          1.1
+        ],
+        "width_a": [
+          0.5,
+          0.65
+        ],
+        "separation_d": [
+          1.4,
+          1.7
+        ],
+        "circulation_ratio": [
+          0.9,
+          1.1
+        ],
+        "angle_theta": [
+          -0.15,
+          0.15
+        ],
+        "midpoint_x_offset": [
+          -0.2,
+          0.2
+        ],
+        "midpoint_y_offset": [
+          -0.2,
+          0.2
+        ]
+      },
+      "variable_parameters": "all independent Uniform; centered near(pi,pi). Width/amplitude/separation vary, not phase alone.",
+      "literature": "https://arxiv.org/html/1912.06756v1#S6.SS2",
+      "disclosure": "Ahmed\u00a76.2 rho=pi,d=pi/2,A1,periodic2pi,T20 and nu=1/Re. Proposed nu=.005=1/200, Gaussian periodization and exact removal of omega mean explicitly alter source IC for periodic velocity solvability; not original benchmark split.",
+      "feature_proposal": "Initial two coherent positive cores; final one coherent core for persistent final20% frames at multiple positive excursion levels (.35,.5,.65 of positive peak), while linear-diffusion comparator retains two or differs materially. Report peak separation/connected components and nonlinear-vs-linear velocity difference. If two remain call vortex-pair interaction, do not assert merger.",
+      "IC_family_id": "periodic_gaussian_pair_v1",
+      "status": "FROZEN_BEFORE_FIRST_T30_CALIBRATION",
+      "revision_reason": "Root decision based on T20 TRAIN21002 late merger, same seed/IC distribution/nu/save_dt, no val/test parameter/array/model performance selection.",
+      "previous_candidate": "0DATA/generated/periodic_gaussian_pair_v1",
+      "fixed_utc": "2026-11-06T14:40:40.964344+00:00"
+    }
+  ]
+}

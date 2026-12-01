@@ -1,0 +1,179 @@
+{
+  "status": "FROZEN_T30_NEW_VARIANT_PENDING_DECAY_COMPLETION",
+  "source_commit": "3b6bc307c63c64057d0496753bf1af5f44ac5108",
+  "domain": [
+    6.283185307179586,
+    6.283185307179586
+  ],
+  "nu": 0.005,
+  "rho": 1,
+  "forcing_velocity": "(0,0)",
+  "forcing_vorticity": "0",
+  "drag": 0,
+  "mean_velocity": [
+    0,
+    0
+  ],
+  "teacher": "PINO native n=0 with corrected float64 physical buffers",
+  "observation": {
+    "shape": [
+      64,
+      64
+    ],
+    "target_nyquist_policy": "drop",
+    "strict_component_cutoff": 32,
+    "meaning": "point-valued strict spectral-filtered velocity; preserve Fourier coefficients/mean; no added inference filter"
+  },
+  "qualification": {
+    "grids": [
+      128,
+      256
+    ],
+    "fallback": 512,
+    "internal_dts": [
+      0.001,
+      0.0005
+    ],
+    "relative_uv_threshold": 0.001,
+    "norm_floor_RMS": 1e-08,
+    "full_saved_trajectory_max_and_final": true,
+    "div_RMS_limit": 1e-10,
+    "mean_limit": 1e-10,
+    "scenario": "Each selected/finer calibration must satisfy family feature indicators; pair must become one strong core after initially2. No relaxed thresholds.",
+    "DS": {
+      "implementation": "physics.periodic.build_lapon learned=False, native FP32 Heun/projector/FD, no new filter",
+      "probes": "independent calibration plus declared two IC parameter corners; no train/val/test seeds",
+      "energy_upper_ratio": 1.05,
+      "max_speed_upper_initial_ratio": 5,
+      "finite": true,
+      "dt_selection": "First candidate dt passing all probes, same dt for all models before data generation",
+      "corner_values": {
+        "double_shear_smooth_viscous_v1": [
+          [
+            20,
+            0.025,
+            0,
+            0,
+            0
+          ],
+          [
+            40,
+            0.075,
+            0.25,
+            1.0471975511965976,
+            0.6283185307179586
+          ]
+        ],
+        "periodic_gaussian_pair_v1": [
+          [
+            0.9,
+            0.5,
+            1.7,
+            0.9,
+            -0.15,
+            -0.2,
+            -0.2
+          ],
+          [
+            1.1,
+            0.65,
+            1.4,
+            1.1,
+            0.15,
+            0.2,
+            0.2
+          ]
+        ],
+        "decaying_broadband_v1": [
+          [
+            6,
+            0.5
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "periodic_gaussian_pair_t30_v2": [
+          [
+            0.9,
+            0.5,
+            1.7,
+            0.9,
+            0,
+            0,
+            0
+          ],
+          [
+            0.9,
+            0.5,
+            1.7,
+            1.1,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "saved_dt_candidates": {
+      "double_shear_smooth_viscous_v1": [
+        0.04,
+        0.02,
+        0.01
+      ],
+      "periodic_gaussian_pair_v1": [
+        0.1,
+        0.05
+      ],
+      "decaying_broadband_v1": [
+        0.02,
+        0.01
+      ],
+      "periodic_gaussian_pair_t30_v2": [
+        0.1
+      ]
+    }
+  },
+  "history": 2,
+  "physical_time_input": "current physical t, plus known t/T channel for all native neural baselines; T normalization is family-specific, no future labels",
+  "budget": {
+    "GPUh": 2,
+    "CPU_coreh": 12,
+    "additional_disk_GiB": 4,
+    "threads": 2,
+    "timeout_s": 6900,
+    "QC_remaining_fraction": 0.2
+  },
+  "data_size": "16 train,8val,8test independently seeded per accepted family proposal",
+  "test_policy": "Generate only; physical/integrity QC allowed, no model test prediction/performance or tuning.",
+  "T30_preflight": {
+    "primary_calibration": 771002,
+    "failed_existing_train": 21002,
+    "late_merge_corner_seeds": [
+      991201,
+      991202
+    ],
+    "late_merge_corner_values": [
+      [
+        0.9,
+        0.5,
+        1.7,
+        0.9,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9,
+        0.5,
+        1.7,
+        1.1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "scope": "Each fullT30 128/256 and dt1e-3/5e-4, fallback512 if needed; original scene gate unchanged. Fail any preflight ->BLOCKED, no32 generation or test viewing."
+  }
+}

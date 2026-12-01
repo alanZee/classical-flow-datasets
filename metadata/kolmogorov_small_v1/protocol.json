@@ -1,0 +1,160 @@
+{
+  "schema": "kolmogorov-small-v1",
+  "variant": "new independently generated initial-transient ensemble, NOT public download or original PINO splits",
+  "source": {
+    "repository": "https://github.com/neuraloperator/physics_informed",
+    "commit": "3b6bc307c63c64057d0496753bf1af5f44ac5108",
+    "license": "Apache-2.0 source",
+    "wrapper": "src/reference/pino_reference.py",
+    "dtype_policy": "native methods unchanged; k^2,G,invlap,dealias rebuilt in float64 from physical nu"
+  },
+  "physics": {
+    "domain": [
+      6.283185307179586,
+      6.283185307179586
+    ],
+    "rho": 1,
+    "nu": 0.002,
+    "Re": 500,
+    "forcing_velocity": "(sin(4*y),0)",
+    "forcing_vorticity": "-4*cos(4*y)",
+    "drag": 0,
+    "velocity_mean": [
+      0,
+      0
+    ],
+    "boundary": "doubly periodic",
+    "units": "dimensionless",
+    "pressure": "not stored or nonlinear-pressure-qualified"
+  },
+  "initial_conditions": {
+    "base_grid": 128,
+    "law": "Independent real iid N(0,1) grid noise per seed; fft2 norm=forward, omega coefficients multiplied by (1+|k|^2)^(-0.75). Separate radial low and high bands normalized by their recovered velocity RMS. Low and high independently drawn.",
+    "main_band": [
+      1,
+      24
+    ],
+    "tail_band": [
+      25,
+      40
+    ],
+    "tail_energy_fraction": 0.025,
+    "total_velocity_RMS_definition": "sqrt(mean(u^2+v^2))",
+    "total_velocity_RMS_uniform": [
+      0.25,
+      0.5
+    ],
+    "seed_algorithm": "torch CPU Generator manual_seed(seed), first rand() selects total RMS, next randn arrays select low then high fields. No continuation windows counted as independent IC.",
+    "warmup": 0
+  },
+  "split_seed_ids": {
+    "train": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015
+    ],
+    "val": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007
+    ],
+    "test": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007
+    ]
+  },
+  "calibration_seed": 731042,
+  "time": {
+    "T": 2,
+    "saved_dt": 0.02,
+    "nframes": 101,
+    "history": 2,
+    "first_target_time": 0.04,
+    "rollout_initial_time": 0.02,
+    "training_pairs_per_trajectory": 99
+  },
+  "observation": {
+    "shape": [
+      64,
+      64
+    ],
+    "representation": "velocity [N,T,2,H=y,W=x]",
+    "operator": "Strict spectral restriction |kx|<32 AND |ky|<32; omit all coarse-Nyquist rows and columns, both +/-32 signs. fft2 norm=forward/ifft2 norm=forward preserve retained Fourier coefficients and mean; point samples of bandlimited velocity, not area averages; no added Leray projection.",
+    "coarse_divergence": "Fine and coarse spectral-divergence gate1e-10; strict absent Nyquist matches coarse first-derivative symbols.",
+    "target_nyquist_policy": "drop",
+    "strict_component_cutoff": 32
+  },
+  "qualification": {
+    "grids": [
+      128,
+      256
+    ],
+    "fallback_grid": 512,
+    "internal_dt": [
+      0.001,
+      0.0005
+    ],
+    "relative_velocity_definition": "per-frame L2 over both u/v and H/W; denominator=max(reference L2,1e-8*sqrt(2*64*64)); report max over101frames and final",
+    "relative_threshold": 0.001,
+    "fine_divergence_RMS_max": 1e-10,
+    "mean_abs_max": 1e-10,
+    "finite_required": true,
+    "tail_energy_max": 0.05,
+    "reference_selection_rule": "128 only if128/256 passes both dt and grid gates; otherwise require256/512 pass. Never relax thresholds.",
+    "cast_storage_relative_max": 1e-06
+  },
+  "storage": {
+    "split_files": [
+      "train.npz",
+      "val.npz",
+      "test.npz"
+    ],
+    "keys": [
+      "velocity",
+      "times",
+      "trajectory_ids",
+      "x",
+      "y"
+    ],
+    "stored_dtype": "float32 velocities, float64 times/coordinates",
+    "normalization": "No normalization applied; train-only channel mean/std may be provided. Never use test statistics."
+  },
+  "budget": {
+    "GPU_hours": 0.75,
+    "CPU_core_hours": 8,
+    "process_timeout_s": 2400,
+    "max_new_disk_bytes": 4294967296,
+    "min_free_F_bytes": 75161927680,
+    "threads": 2
+  },
+  "status": "PROTOCOL_FROZEN_BEFORE_CALIBRATION",
+  "protocol_revision": 2,
+  "revision_reason": "Coordinator observation correction before agent viewed any calibration outputs, not score tuning. Initial interrupted protocol archived separately.",
+  "previous_protocol_path": "0DATA/generated/kolmogorov_small_v1_observation_interrupted/protocol.json",
+  "previous_protocol_sha256": "5a64fbe7f1e1040b57259f75be1c3c9b7c1fed56d30a4fb9fb18a5bb0766a50a",
+  "fixed_utc": "2026-11-06T13:24:48.434020+00:00"
+}

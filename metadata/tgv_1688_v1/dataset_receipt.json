@@ -1,0 +1,219 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_REFERENCE_PASS",
+  "protocol_sha256": "72f457ad982157f58b6fa4e83ea22827657fc294b82205c8601697dbd5d9d1b8",
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/tgv_1688_v1/train.npz",
+      "sha256": "872fff60f02ed80a0566fa02796d6e3f9d5734b612a0950a273da42e8c9e6f15",
+      "shape": [
+        16,
+        201,
+        2,
+        32,
+        32
+      ],
+      "ntraj": 16,
+      "nIC": 16,
+      "bytes": 5299266,
+      "original_subset_exact": true
+    },
+    "val": {
+      "path": "0DATA/generated/tgv_1688_v1/val.npz",
+      "sha256": "9eda2a999ea74086f07361fd0e899b88189d274a376daf81fb3c5376f8723db2",
+      "shape": [
+        8,
+        201,
+        2,
+        32,
+        32
+      ],
+      "ntraj": 8,
+      "nIC": 8,
+      "bytes": 2654004,
+      "original_subset_exact": true
+    },
+    "test": {
+      "path": "0DATA/generated/tgv_1688_v1/test.npz",
+      "sha256": "bf2bd722397bf2a787750ee8c47759e65f41207009d078983e64d945a19b205a",
+      "shape": [
+        8,
+        201,
+        2,
+        32,
+        32
+      ],
+      "ntraj": 8,
+      "nIC": 8,
+      "bytes": 2656484,
+      "original_subset_exact": true
+    }
+  },
+  "IC_parameters": {
+    "train": [
+      [
+        0.9150347015057537,
+        0.29723133587389317,
+        4.967082748241445
+      ],
+      [
+        0.6173534467119011,
+        2.4569594360870375,
+        4.58290230087711
+      ],
+      [
+        0.5749289134966101,
+        1.850114691507011,
+        2.480039693621751
+      ],
+      [
+        0.9511052998515931,
+        5.926376464096578,
+        5.419280501177074
+      ],
+      [
+        1.2896332109056918,
+        2.338433190284214,
+        5.7753549705295955
+      ],
+      [
+        0.6647541954574486,
+        3.448728592622632,
+        5.160274016434224
+      ],
+      [
+        1.0447674773193167,
+        4.369758954679605,
+        1.5101688383975496
+      ],
+      [
+        1.2053585204138728,
+        2.780152215022269,
+        1.664672633999298
+      ]
+    ],
+    "val": [
+      [
+        1.3230337139871886,
+        0.20641286184265503,
+        2.082672367039157
+      ],
+      [
+        1.3684528940679335,
+        5.573626054010848,
+        1.32264933604153
+      ],
+      [
+        1.2147217726797999,
+        2.6378641431397027,
+        4.321071032614749
+      ],
+      [
+        1.3079719360979294,
+        2.2288810505674657,
+        0.2672034124707546
+      ]
+    ],
+    "test": [
+      [
+        0.9895452035440264,
+        5.898625124064574,
+        5.999633646505399
+      ],
+      [
+        1.2960303381620104,
+        0.6435471411652383,
+        6.230438231660425
+      ],
+      [
+        0.5883517844910184,
+        5.481885467086293,
+        3.2190829526005986
+      ],
+      [
+        0.7518053682042293,
+        2.356334629678542,
+        4.706672452250528
+      ]
+    ]
+  },
+  "metrics": {
+    "Heun_frozen_symbol_max": 1.0,
+    "pointwise_advective_CFL_max": 0.19098593171027448,
+    "actual_DS_max_analytic_relative_L2": 2.064052478307098e-05,
+    "perturbed_vs_unperturbed_relative_L2_max": 9.428090415517914e-08,
+    "actual_DS_energy_step_increase_max": -0.0007650957049114282,
+    "final_amplitude_fraction": 0.36787944117144233
+  },
+  "source": "analytic formula; S1 pressure-sign/interface evidence reused",
+  "normalization_applied": false,
+  "test_handling": "analytic labels generated only, no model test predictions",
+  "wall_seconds": 1.948665809002705,
+  "process_cpu_seconds": 2.8440440060000003,
+  "GPU_allocated": false,
+  "normalizer": {
+    "scale": 0.32392416775312016,
+    "mean_shift": 0.0,
+    "source": "train only",
+    "definition": "common physicalvelocity RMS onoriginalphysicaldomain; cavity1984freefaces only",
+    "train_count": 16
+  },
+  "expansion": {
+    "parent": "0DATA/generated/tgv_small_v1",
+    "original_IDs": {
+      "train": [
+        51000,
+        51001,
+        51002,
+        51003,
+        51004,
+        51005,
+        51006,
+        51007
+      ],
+      "val": [
+        52000,
+        52001,
+        52002,
+        52003
+      ],
+      "test": [
+        53000,
+        53001,
+        53002,
+        53003
+      ]
+    },
+    "new_IDs": {
+      "train": [
+        202611101000,
+        202611101001,
+        202611101002,
+        202611101003,
+        202611101004,
+        202611101005,
+        202611101006,
+        202611101007
+      ],
+      "val": [
+        202611101100,
+        202611101101,
+        202611101102,
+        202611101103
+      ],
+      "test": [
+        202611101200,
+        202611101201,
+        202611101202,
+        202611101203
+      ]
+    },
+    "original_test": "historically evaluated4, not newlyblind",
+    "new_test": "prefrozen4, no selection byprediction",
+    "seed_namespace": "rootapproved20261110 ICexpansion"
+  },
+  "test_predictions": "NOT_RUN_FOR_NEWTRAINING",
+  "original_subset_exact": true,
+  "unique_parameters_and_initial_fields": 32,
+  "resource_receipt": "results/setup/expand1688_v1/resource_final.json"
+}

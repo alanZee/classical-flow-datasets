@@ -1,0 +1,107 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_REFERENCE_PASS",
+  "protocol_sha256": "fb3edcfebbae15917c8dffed0876e63499483eb45e4fb4619b0496deb1563cf3",
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/double_shear_smooth_viscous_v1/train.npz",
+      "sha256": "69e6ea1befe7fc2b125c6de4332fda68c2ca22dd3c4f27f740403bbd86ab2ef4",
+      "bytes": 105385888,
+      "shape": [
+        16,
+        201,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        11000,
+        11001,
+        11002,
+        11003,
+        11004,
+        11005,
+        11006,
+        11007,
+        11008,
+        11009,
+        11010,
+        11011,
+        11012,
+        11013,
+        11014,
+        11015
+      ]
+    },
+    "val": {
+      "path": "0DATA/generated/double_shear_smooth_viscous_v1/val.npz",
+      "sha256": "04cf9ee093dd9c7a913e6c25303d9198e2c8076229ee6b00a1304d9fcf246072",
+      "bytes": 52694880,
+      "shape": [
+        8,
+        201,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        12000,
+        12001,
+        12002,
+        12003,
+        12004,
+        12005,
+        12006,
+        12007
+      ]
+    },
+    "test": {
+      "path": "0DATA/generated/double_shear_smooth_viscous_v1/test.npz",
+      "sha256": "563de0b64cb8dd2cf3ade48013a84c55dd523d3f26dad24d6a1d42acbf7c1fff",
+      "bytes": 52694880,
+      "shape": [
+        8,
+        201,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        13000,
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006,
+        13007
+      ]
+    }
+  },
+  "history": 2,
+  "first_target_index": 2,
+  "first_target_time": 0.08,
+  "training_pairs_per_trajectory": 199,
+  "rollout_from_index": 1,
+  "normalization_applied": false,
+  "train_only_channel_mean": [
+    -5.283980791610377e-12,
+    1.1401601879751112e-12
+  ],
+  "train_only_channel_std": [
+    0.8327374063867764,
+    0.3361216810439033
+  ],
+  "test_handling": "Generated physical/integrity QC only, no model performance/predictions or parameter selection.",
+  "public_dataset_download": "NOT_DOWNLOADED",
+  "provenance": {
+    "generator_sha256": "9dd4d942c5d368b1771f964c072a65a74cef9f722b14d5e75fca1cf3db2258b8",
+    "wrapper_sha256": "07c7422bc4fef47f8f1842a10451db5fcb45fc48d0595e89fdaeb315df63b0b0",
+    "IC_sha256": "917bd040a019a2d0ac999dffbc5f25c70f853000de0fc9e54868d21957ec75e4"
+  },
+  "stage_resources_receipt": "results/setup/periodic_family_stage/final_receipt.json",
+  "GPU_charge_assignment": "Stage parent jobs charged ONCE only, no per-dataset duplicate allocation.",
+  "dataset_license": "UNASSIGNED_PRIVATE_GENERATED_ARTIFACT; underlying source codeApache2.0",
+  "boundary_conditions": "doubly periodic",
+  "reference_scope": "Selected calibration and prescribed stress/corner checks; per-produced-IC physical/integrity QC, not separate grid convergence for every seed."
+}

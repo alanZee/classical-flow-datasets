@@ -1,0 +1,10 @@
+{
+  "scope": "current packaging interpreter, not asserted historical generator environment",
+  "versions": {
+    "numpy": "2.4.4",
+    "torch": "2.11.0",
+    "jax": "not installed in packaging interpreter; use protocol pinned source",
+    "jaxlib": "not installed in packaging interpreter; use protocol pinned source",
+    "jax-cfd": "not installed in packaging interpreter; use protocol pinned source"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "families": [
+    {
+      "id": "decaying_broadband_ref256_v2",
+      "T": 5,
+      "save_dt": 0.02,
+      "nframes": 251,
+      "first_target_time": 0.04,
+      "seed_ids": {
+        "train": [
+          31000,
+          31001,
+          31002,
+          31003,
+          31004,
+          31005,
+          31006,
+          31007,
+          31008,
+          31009,
+          31010,
+          31011,
+          31012,
+          31013,
+          31014,
+          31015
+        ],
+        "val": [
+          32000,
+          32001,
+          32002,
+          32003,
+          32004,
+          32005,
+          32006,
+          32007
+        ],
+        "test": [
+          33000,
+          33001,
+          33002,
+          33003,
+          33004,
+          33005,
+          33006,
+          33007
+        ],
+        "calibration": 771003
+      },
+      "IC": "Independent real Gaussian noise Fourier coefficients weighted omega_hat by |k|^2.5 exp[-(|k|/kp)^2],1<=|k|<=40; set zero mode0; normalize total velocity RMS.",
+      "parameter_laws": {
+        "peak_kp": [
+          6,
+          10
+        ],
+        "velocity_RMS": [
+          0.5,
+          1
+        ]
+      },
+      "expected_energy_spectrum": "Radial shell E(k) proportional k^4 exp[-2(k/kp)^2] in ensemble, up to finite-grid shell counting; not enforced per-realization spectrum.",
+      "literature": "https://arxiv.org/html/2102.01010v1#A2",
+      "disclosure": "New smaller constant-nu no-burn-in random ensemble, not Kochkov original2048->64/lognormal kp4/Re1000/burn-in4 dataset.",
+      "feature_proposal": "Report energy and enstrophy decline, spectral-centroid shift to lower k, coherent-vortex formation, and difference from linear diffusion. Proposed E(T)/E0<.9,energy centroid(T)/centroid0<.9, nonlinear velocity difference>=.05; do not claim turbulent inverse cascade from one short realization alone.",
+      "IC_family_id": "decaying_broadband_v1",
+      "status": "FROZEN_BEFORE_REGENERATION_IF_HIGHCORNER_REQUIRES256",
+      "revision_reason": "Same physical parameters, IC distribution, seeds, T5 and saved_dt.02; reference resolution upgraded uniformly only if independent highcorner requires it.",
+      "reference_envelope_record": "results/validation/records/decay-highcorner-reference/record.json",
+      "fixed_utc": "2026-11-06T14:48:54.848312+00:00"
+    }
+  ]
+}

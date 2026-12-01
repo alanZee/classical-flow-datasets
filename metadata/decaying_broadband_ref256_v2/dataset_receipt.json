@@ -1,0 +1,110 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_REFERENCE_PASS",
+  "protocol_sha256": "1f76d54123cb613b6d510f357e69551baf6dbc921e88eebe26db1cccfd9ad384",
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/decaying_broadband_ref256_v2/train.npz",
+      "sha256": "efa00385a014efbb2ac84a57548a37e823d087c352711dd4f200ef70b9b13ba0",
+      "bytes": 131600688,
+      "shape": [
+        16,
+        251,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        31000,
+        31001,
+        31002,
+        31003,
+        31004,
+        31005,
+        31006,
+        31007,
+        31008,
+        31009,
+        31010,
+        31011,
+        31012,
+        31013,
+        31014,
+        31015
+      ]
+    },
+    "val": {
+      "path": "0DATA/generated/decaying_broadband_ref256_v2/val.npz",
+      "sha256": "20063302ec39494889791febc89d1bcadac02c810993303697ea0134e86a4ab0",
+      "bytes": 65802480,
+      "shape": [
+        8,
+        251,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        32000,
+        32001,
+        32002,
+        32003,
+        32004,
+        32005,
+        32006,
+        32007
+      ]
+    },
+    "test": {
+      "path": "0DATA/generated/decaying_broadband_ref256_v2/test.npz",
+      "sha256": "04020d70e4891bb939ddff073ffc96e7d48e17682e72536107e58209623b142d",
+      "bytes": 65802480,
+      "shape": [
+        8,
+        251,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        33000,
+        33001,
+        33002,
+        33003,
+        33004,
+        33005,
+        33006,
+        33007
+      ]
+    }
+  },
+  "history": 2,
+  "first_target_index": 2,
+  "first_target_time": 0.04,
+  "training_pairs_per_trajectory": 249,
+  "rollout_from_index": 1,
+  "normalization_applied": false,
+  "train_only_channel_mean": [
+    1.3362782352827909e-12,
+    2.544282778867123e-12
+  ],
+  "train_only_channel_std": [
+    0.3153202234934296,
+    0.3164402302284376
+  ],
+  "test_handling": "Generated physical/integrity QC only, no model performance/predictions or parameter selection.",
+  "public_dataset_download": "NOT_DOWNLOADED",
+  "provenance": {
+    "generator_sha256": "2d9ad56572e214944dfc1e73bddb7e54ccf962fb6778e6ecb264141816210556",
+    "wrapper_sha256": "07c7422bc4fef47f8f1842a10451db5fcb45fc48d0595e89fdaeb315df63b0b0",
+    "IC_sha256": "917bd040a019a2d0ac999dffbc5f25c70f853000de0fc9e54868d21957ec75e4"
+  },
+  "stage_resources_receipt": "results/setup/periodic_family_stage/final_receipt.json",
+  "GPU_charge_assignment": "Stage parent jobs charged ONCE only, no per-dataset duplicate allocation.",
+  "dataset_license": "UNASSIGNED_PRIVATE_GENERATED_ARTIFACT; underlying source codeApache2.0",
+  "boundary_conditions": "doubly periodic",
+  "reference_scope": "Selected calibration and prescribed stress/corner checks; per-produced-IC physical/integrity QC, not separate grid convergence for every seed.",
+  "additional_reference_envelope": "results/validation/records/decay-highcorner-reference/record.json",
+  "supersedes_reference_candidate": "0DATA/generated/decaying_broadband_v1/dataset_receipt.json",
+  "spectral_law_note": "Prescribed unnormalized spectral envelope; per-realization RMS normalization and Gaussian noise make empirical shell spectra vary."
+}

@@ -1,0 +1,296 @@
+{
+  "status": "PROPOSED_NOT_APPROVED_FOR_FINE_CALIBRATION_OR_GENERATION",
+  "source_solver": {
+    "repo": "https://github.com/neuraloperator/physics_informed",
+    "commit": "3b6bc307c63c64057d0496753bf1af5f44ac5108",
+    "native_class": "KolmogorovFlow2d(...,Re=200,n=0)",
+    "wrapper": "src/reference/pino_reference.py; float64 physical-parameter buffers",
+    "n0_support": "source nonlinear_term adds forcing only if self.n>0; n0 TGV previously verified"
+  },
+  "common": {
+    "domain": "[0,2pi)^2",
+    "nu": 0.005,
+    "rho": 1,
+    "force": [
+      0,
+      0
+    ],
+    "drag": 0,
+    "velocity_mean": [
+      0,
+      0
+    ],
+    "model_grid": [
+      64,
+      64
+    ],
+    "observation": "strict|kx|<32 AND|ky|<32; omit\u00b132 rows/columns, preserve Fourier amplitude/mean, point values of filtered field",
+    "dtype": "float64 teacher; quantify float32 storage error",
+    "history": 2,
+    "independence": "fresh IC per seed, no continuous windows as independent trajectories; fixed nu within each family",
+    "split_counts": {
+      "train": 16,
+      "val": 8,
+      "test": 8
+    },
+    "qualification": {
+      "grids": [
+        128,
+        256
+      ],
+      "fallback512": true,
+      "internal_dt": [
+        0.001,
+        0.0005
+      ],
+      "criterion": "per-frame common64 physical u/v relative L2 max AND final<=1e-3, denominator floor1e-8 RMS; fine/coarse finite/div/mean, no test performance tuning",
+      "scenario_feature_assessment": "calibration only first; failure means do not claim intended scenario"
+    },
+    "reference_execution": "NOT_RUN beyond prior general n0/TGV; no GPU permission for this proposal task",
+    "saved_dt_qualification": "Candidate only until reference-observed velocity/CFL and common-model matched coarse64 DS stability probe; if decay.02 unstable consider.01 for every model before training/data freeze, never special-filter LaPON.",
+    "scenario_qualification": "Numerical threshold alone does not establish family feature. Shear extra cores at32 are potentially underresolution artifacts; Gaussian excursion connectivity alone insufficient to claim merger because diffusion alone may connect levels."
+  },
+  "families": [
+    {
+      "id": "double_shear_smooth_viscous_v1",
+      "T": 8,
+      "save_dt": 0.04,
+      "nframes": 201,
+      "first_target_time": 0.08,
+      "seed_ids": {
+        "train": [
+          11000,
+          11001,
+          11002,
+          11003,
+          11004,
+          11005,
+          11006,
+          11007,
+          11008,
+          11009,
+          11010,
+          11011,
+          11012,
+          11013,
+          11014,
+          11015
+        ],
+        "val": [
+          12000,
+          12001,
+          12002,
+          12003,
+          12004,
+          12005,
+          12006,
+          12007
+        ],
+        "test": [
+          13000,
+          13001,
+          13002,
+          13003,
+          13004,
+          13005,
+          13006,
+          13007
+        ],
+        "calibration": 771001
+      },
+      "IC": "u(y)=-tanh[(rho_s/(2pi))*cos(y)],v(x)=delta*(sin(x+phi1)+a2*sin(2*x+phi2)); omega=dv/dx-du/dy",
+      "parameter_laws": {
+        "rho_s": [
+          20,
+          40
+        ],
+        "delta": [
+          0.025,
+          0.075
+        ],
+        "a2": [
+          0,
+          0.25
+        ],
+        "phi1": [
+          0,
+          6.283185307179586
+        ],
+        "phi2": [
+          0,
+          6.283185307179586
+        ]
+      },
+      "variable_parameters": "all independent Uniform; rho_s is layer slope, not fluid density",
+      "literature": "https://www.math.umd.edu/~tadmor/centpack/publications/files/KT-2D_Euler.ProcNAS97-centpack.pdf",
+      "disclosure": "Smooth periodic positive-viscosity variant of piecewise tanh unit-domain classic. Scaling x=2pi*X,t=2pi*tau keeps velocity and implies nu_large=2pi*nu_unit. Proposed nu_large=.005 =>nu_unit=.0007957747; differs from original thick-layer Euler and thin nu_unit5e-5. Smooth cos-tanh also changes outer layer tails.",
+      "feature_proposal": "Require layer coherent roll-up from both initial bands, not extra underresolution vortices. Report transverse KE growth and deformation vs linear diffusion; proposed transverse KE ratio>=4 and nonlinear/linear velocity difference>=.05, plus source-grounded vorticity topology inspection at several times, after numerical convergence."
+    },
+    {
+      "id": "periodic_gaussian_pair_v1",
+      "T": 20,
+      "save_dt": 0.1,
+      "nframes": 201,
+      "first_target_time": 0.2,
+      "seed_ids": {
+        "train": [
+          21000,
+          21001,
+          21002,
+          21003,
+          21004,
+          21005,
+          21006,
+          21007,
+          21008,
+          21009,
+          21010,
+          21011,
+          21012,
+          21013,
+          21014,
+          21015
+        ],
+        "val": [
+          22000,
+          22001,
+          22002,
+          22003,
+          22004,
+          22005,
+          22006,
+          22007
+        ],
+        "test": [
+          23000,
+          23001,
+          23002,
+          23003,
+          23004,
+          23005,
+          23006,
+          23007
+        ],
+        "calibration": 771002
+      },
+      "IC": "Periodized A*exp(-r^2/a^2) plus gamma*A second core, centers midpoint\u00b1d/2*(cos(theta),sin(theta)); analytic periodic Fourier coefficients A*pi*a\u00b2/L\u00b2 exp(-a\u00b2|k|\u00b2/4)*sum(exp(-ik.c)); omega_hat(0)=0.",
+      "parameter_laws": {
+        "amplitude": [
+          0.9,
+          1.1
+        ],
+        "width_a": [
+          0.5,
+          0.65
+        ],
+        "separation_d": [
+          1.4,
+          1.7
+        ],
+        "circulation_ratio": [
+          0.9,
+          1.1
+        ],
+        "angle_theta": [
+          -0.15,
+          0.15
+        ],
+        "midpoint_x_offset": [
+          -0.2,
+          0.2
+        ],
+        "midpoint_y_offset": [
+          -0.2,
+          0.2
+        ]
+      },
+      "variable_parameters": "all independent Uniform; centered near(pi,pi). Width/amplitude/separation vary, not phase alone.",
+      "literature": "https://arxiv.org/html/1912.06756v1#S6.SS2",
+      "disclosure": "Ahmed\u00a76.2 rho=pi,d=pi/2,A1,periodic2pi,T20 and nu=1/Re. Proposed nu=.005=1/200, Gaussian periodization and exact removal of omega mean explicitly alter source IC for periodic velocity solvability; not original benchmark split.",
+      "feature_proposal": "Initial two coherent positive cores; final one coherent core for persistent final20% frames at multiple positive excursion levels (.35,.5,.65 of positive peak), while linear-diffusion comparator retains two or differs materially. Report peak separation/connected components and nonlinear-vs-linear velocity difference. If two remain call vortex-pair interaction, do not assert merger."
+    },
+    {
+      "id": "decaying_broadband_v1",
+      "T": 5,
+      "save_dt": 0.02,
+      "nframes": 251,
+      "first_target_time": 0.04,
+      "seed_ids": {
+        "train": [
+          31000,
+          31001,
+          31002,
+          31003,
+          31004,
+          31005,
+          31006,
+          31007,
+          31008,
+          31009,
+          31010,
+          31011,
+          31012,
+          31013,
+          31014,
+          31015
+        ],
+        "val": [
+          32000,
+          32001,
+          32002,
+          32003,
+          32004,
+          32005,
+          32006,
+          32007
+        ],
+        "test": [
+          33000,
+          33001,
+          33002,
+          33003,
+          33004,
+          33005,
+          33006,
+          33007
+        ],
+        "calibration": 771003
+      },
+      "IC": "Independent real Gaussian noise Fourier coefficients weighted omega_hat by |k|^2.5 exp[-(|k|/kp)^2],1<=|k|<=40; set zero mode0; normalize total velocity RMS.",
+      "parameter_laws": {
+        "peak_kp": [
+          6,
+          10
+        ],
+        "velocity_RMS": [
+          0.5,
+          1
+        ]
+      },
+      "expected_energy_spectrum": "Radial shell E(k) proportional k^4 exp[-2(k/kp)^2] in ensemble, up to finite-grid shell counting; not enforced per-realization spectrum.",
+      "literature": "https://arxiv.org/html/2102.01010v1#A2",
+      "disclosure": "New smaller constant-nu no-burn-in random ensemble, not Kochkov original2048->64/lognormal kp4/Re1000/burn-in4 dataset.",
+      "feature_proposal": "Report energy and enstrophy decline, spectral-centroid shift to lower k, coherent-vortex formation, and difference from linear diffusion. Proposed E(T)/E0<.9,energy centroid(T)/centroid0<.9, nonlinear velocity difference>=.05; do not claim turbulent inverse cascade from one short realization alone."
+    }
+  ],
+  "preview": {
+    "status": "PLANNING_ONLY_NOT_REFERENCE_TRUTH",
+    "grid": 32,
+    "initial_truncation": "Construct analytic/128 IC then truncate to native radial |k|<=floor(32/3)=10 so preview source remains solver-consistent. This removes fine shear/tail scales.",
+    "internal_dt": 0.005,
+    "snapshots_per_family": 5,
+    "threads": 2,
+    "CPU_coreh_cap": 2,
+    "timeout_s": 600,
+    "meaning": "Cheap scenario screening only; cannot qualify reference convergence, final family or data generation.",
+    "receipt": "0DATA/generated/periodic_candidates_planning32/preview_receipt.json"
+  },
+  "resource_projection_unmeasured": {
+    "small_data_raw64_velocity_bytes": "shear201frames~211MB;pair201frames~211MB;decay251frames~263MB,32trajectorieseach, float32; about.64GiB total, reference calibration extra.",
+    "expected_generation_GPUh": "Not measured for these horizons; extrapolate firstcase256wall~2s/T2 conservatively~.5GPUh total raw stepping, but fullhorizon refinement/storage may dominate.",
+    "proposed_next_stage_cap_GPUh": 3,
+    "CPU_coreh": 16,
+    "disk_GiB": 4,
+    "note": "PROPOSAL ONLY, not grant. Includes three fullhorizon128/256/dtchecks+possible512,retries,I/O,QC,32perfamily; if calibration throughput makes entire batch not fit split stage by family. No GPU work in this preview task."
+  }
+}

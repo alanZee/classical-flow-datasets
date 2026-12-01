@@ -1,0 +1,109 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_REFERENCE_PASS",
+  "protocol_sha256": "5c2e9fd2681c5cebeacd140a91c4c28c0f522c0c0a1952cd5cf5fb1ab78272f7",
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/periodic_gaussian_pair_t30_v2/train.npz",
+      "sha256": "81cba5dc04886765cbe9d310e123fc285e2b71c66c721dd0eba65ccb721ad702",
+      "bytes": 157815488,
+      "shape": [
+        16,
+        301,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        21000,
+        21001,
+        21002,
+        21003,
+        21004,
+        21005,
+        21006,
+        21007,
+        21008,
+        21009,
+        21010,
+        21011,
+        21012,
+        21013,
+        21014,
+        21015
+      ]
+    },
+    "val": {
+      "path": "0DATA/generated/periodic_gaussian_pair_t30_v2/val.npz",
+      "sha256": "e1a1924397e161ae0cb9ad6291aa648321d7a7d199654203fc36b5110d8ed82b",
+      "bytes": 78910080,
+      "shape": [
+        8,
+        301,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        22000,
+        22001,
+        22002,
+        22003,
+        22004,
+        22005,
+        22006,
+        22007
+      ]
+    },
+    "test": {
+      "path": "0DATA/generated/periodic_gaussian_pair_t30_v2/test.npz",
+      "sha256": "80b91868931bbffccd7a4defe22624aa280090fed3698eb039739f326aa4e4ee",
+      "bytes": 78910080,
+      "shape": [
+        8,
+        301,
+        2,
+        64,
+        64
+      ],
+      "trajectory_ids": [
+        23000,
+        23001,
+        23002,
+        23003,
+        23004,
+        23005,
+        23006,
+        23007
+      ]
+    }
+  },
+  "history": 2,
+  "first_target_index": 2,
+  "first_target_time": 0.2,
+  "training_pairs_per_trajectory": 299,
+  "rollout_from_index": 1,
+  "normalization_applied": false,
+  "train_only_channel_mean": [
+    -2.2120782633310837e-13,
+    -4.684462049146183e-13
+  ],
+  "train_only_channel_std": [
+    0.06802409706593593,
+    0.06759762436320609
+  ],
+  "test_handling": "Generated physical/integrity QC only, no model performance/predictions or parameter selection.",
+  "public_dataset_download": "NOT_DOWNLOADED",
+  "provenance": {
+    "generator_sha256": "e8b733f6a7f2b0fcc327e6f88a91a3a8bbf0edfff3d4899b3f84c8bd5a152191",
+    "wrapper_sha256": "07c7422bc4fef47f8f1842a10451db5fcb45fc48d0595e89fdaeb315df63b0b0",
+    "IC_sha256": "917bd040a019a2d0ac999dffbc5f25c70f853000de0fc9e54868d21957ec75e4"
+  },
+  "stage_resources_receipt": "results/setup/periodic_family_stage/final_receipt.json",
+  "GPU_charge_assignment": "Stage parent jobs charged ONCE only, no per-dataset duplicate allocation.",
+  "dataset_license": "UNASSIGNED_PRIVATE_GENERATED_ARTIFACT; underlying source codeApache2.0",
+  "boundary_conditions": "doubly periodic",
+  "reference_scope": "Selected calibration and prescribed stress/corner checks; per-produced-IC physical/integrity QC, not separate grid convergence for every seed.",
+  "supersedes_time_candidate": "0DATA/generated/periodic_gaussian_pair_v1/candidate_receipt.json",
+  "scenario_rule": "Initial2 strong positive peaks; final20% frames >=80% single strong core; nonlinear-vs-linear velocity difference>=.05. Linear final peak count is diagnostic only. All32 produced ICs passed unchanged gate."
+}

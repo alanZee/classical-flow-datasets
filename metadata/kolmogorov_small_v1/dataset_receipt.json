@@ -1,0 +1,172 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_REFERENCE_PASS",
+  "protocol_sha256": "93b3c0d3d4d8bec9985c0d317a89f631be0dd14f901231a174d237049ee95a1d",
+  "source_commit": "3b6bc307c63c64057d0496753bf1af5f44ac5108",
+  "selected_reference_grid": 256,
+  "reference_internal_dt": 0.001,
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/kolmogorov_small_v1/train.npz",
+      "shape": [
+        16,
+        101,
+        2,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "023be1c3ce377b4d382bb4d2d7b9982da3c372078028e05464c907978eef6c7a",
+      "bytes": 52956288,
+      "trajectory_ids": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015
+      ]
+    },
+    "val": {
+      "path": "0DATA/generated/kolmogorov_small_v1/val.npz",
+      "shape": [
+        8,
+        101,
+        2,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "108c95d7c211ce67dc4ecea6936c013dada1e655530bc3ef90524c17684260f2",
+      "bytes": 26479680,
+      "trajectory_ids": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007
+      ]
+    },
+    "test": {
+      "path": "0DATA/generated/kolmogorov_small_v1/test.npz",
+      "shape": [
+        8,
+        101,
+        2,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "72ea8ef3f66026850043046bc7ea20c53af889bb5cb872b02fe04e82b4d4d139",
+      "bytes": 26479680,
+      "trajectory_ids": [
+        3000,
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007
+      ]
+    }
+  },
+  "history": 2,
+  "first_target_index": 2,
+  "first_target_time": 0.04,
+  "training_pairs_per_trajectory": 99,
+  "rollout_from_index": 1,
+  "normalization_applied": false,
+  "train_only_channel_mean": [
+    6.69149465794698e-12,
+    -1.7891686707626346e-12
+  ],
+  "train_only_channel_std": [
+    0.7744923055430015,
+    0.3113703851357617
+  ],
+  "test_handling": "Generated and integrity-checked only; no model predictions or performance evaluated.",
+  "public_dataset_download": "NOT_DOWNLOADED",
+  "generator": "src/reference/generate_kolmogorov_small.py",
+  "resources": {
+    "completed_generation_process": {
+      "wall_s": 134.39,
+      "CPU_s": 115.13,
+      "CPU_coreh": 0.031980555555555554,
+      "GPU_charged_h": 0.037330555555555554,
+      "max_RSS_KiB": 3686040,
+      "scope": "Complete external timed process; full wall conservatively chargedGPU incl imports/I/O/shutdown."
+    },
+    "interrupted_protocol_process": {
+      "wall_s": 25.16,
+      "CPU_s": 2.33,
+      "CPU_coreh": 0.0006472222222222222,
+      "GPU_charged_h": 0.006988888888888889,
+      "max_RSS_KiB": 627508,
+      "scope": "Complete external timed process; full wall conservatively chargedGPU incl imports/I/O/shutdown."
+    },
+    "S2_role_total": {
+      "wall_s": 159.54999999999998,
+      "CPU_s": 117.46,
+      "CPU_coreh": 0.032627777777777776,
+      "GPU_charged_h": 0.044319444444444446
+    }
+  },
+  "storage_integrity": {
+    "train": {
+      "stored_float32_mean_abs_max": 1.3957048849988496e-09,
+      "stored_float32_div_RMS_max": 6.43882842026025e-07,
+      "ntraj": 16,
+      "nframes": 101,
+      "nwindow": 1584,
+      "T": 2.0,
+      "meaning": "Storage-integrity diagnostics only; no test model performance or selection."
+    },
+    "val": {
+      "stored_float32_mean_abs_max": 1.0790728310894337e-09,
+      "stored_float32_div_RMS_max": 6.186661430530423e-07,
+      "ntraj": 8,
+      "nframes": 101,
+      "nwindow": 792,
+      "T": 2.0,
+      "meaning": "Storage-integrity diagnostics only; no test model performance or selection."
+    },
+    "test": {
+      "stored_float32_mean_abs_max": 1.2039151897624834e-09,
+      "stored_float32_div_RMS_max": 6.075851776640568e-07,
+      "ntraj": 8,
+      "nframes": 101,
+      "nwindow": 792,
+      "T": 2.0,
+      "meaning": "Storage-integrity diagnostics only; no test model performance or selection."
+    }
+  },
+  "provenance": {
+    "generator_sha256": "d9b7572ee70814cf7262b1e79aad0b8fc52380d2deb3804089debf163f422337",
+    "wrapper_sha256": "07c7422bc4fef47f8f1842a10451db5fcb45fc48d0595e89fdaeb315df63b0b0",
+    "native_solver_sha256": "d4c6b0c8c0d527db44493b37bf469f0417c228c1173397c74aa1f5c8b351cdfa",
+    "protocol_revision": 2
+  },
+  "observation": {
+    "target_nyquist_policy": "drop",
+    "strict_component_cutoff": 32,
+    "coordinates": "x,y each64 uniform[0,2pi) no repeated endpoint",
+    "field": "Point samples of spectral-filtered velocity |kx|<32 AND|ky|<32, not area mean",
+    "FFT_normalization": "forward normalized coefficients; reconstruction forward inverse preserves amplitudes",
+    "no_extra_projection": true
+  },
+  "qualification_scope": "Single separate high-mode calibrationIC, T2,101frames.128failedcommon-grid criterion,256/512passed.32 independent generated IC receive integrity/div/mean checks, not32 separate grid-convergence proofs."
+}

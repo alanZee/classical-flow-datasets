@@ -1,0 +1,163 @@
+{
+  "schema": "periodic-small-v1",
+  "variant": "new independently generated no-force ensemble, not original paper dataset",
+  "source": {
+    "commit": "3b6bc307c63c64057d0496753bf1af5f44ac5108",
+    "code_license": "Apache-2.0",
+    "wrapper": "src/reference/pino_reference.py",
+    "IC": "src/data/periodic_candidates.py"
+  },
+  "physics": {
+    "domain": [
+      6.283185307179586,
+      6.283185307179586
+    ],
+    "nu": 0.005,
+    "rho": 1,
+    "forcing_velocity": "(0,0)",
+    "forcing_vorticity": "0",
+    "drag": 0,
+    "velocity_mean": [
+      0,
+      0
+    ]
+  },
+  "time": {
+    "T": 8,
+    "saved_dt": 0.04,
+    "nframes": 201,
+    "history": 2,
+    "first_target_time": 0.08,
+    "rollout_initial_time": 0.04,
+    "physical_input_spec": "known physical per-sample t and t/T; baseline_time_scale=T, no future labels"
+  },
+  "observation": {
+    "shape": [
+      64,
+      64
+    ],
+    "target_nyquist_policy": "drop",
+    "strict_component_cutoff": 32,
+    "meaning": "point-valued strict spectral-filtered velocity; preserve Fourier coefficients/mean; no added inference filter"
+  },
+  "split_seed_ids": {
+    "train": [
+      11000,
+      11001,
+      11002,
+      11003,
+      11004,
+      11005,
+      11006,
+      11007,
+      11008,
+      11009,
+      11010,
+      11011,
+      11012,
+      11013,
+      11014,
+      11015
+    ],
+    "val": [
+      12000,
+      12001,
+      12002,
+      12003,
+      12004,
+      12005,
+      12006,
+      12007
+    ],
+    "test": [
+      13000,
+      13001,
+      13002,
+      13003,
+      13004,
+      13005,
+      13006,
+      13007
+    ]
+  },
+  "calibration_seed": 771001,
+  "IC_proposal": {
+    "id": "double_shear_smooth_viscous_v1",
+    "T": 8,
+    "save_dt": 0.04,
+    "nframes": 201,
+    "first_target_time": 0.08,
+    "seed_ids": {
+      "train": [
+        11000,
+        11001,
+        11002,
+        11003,
+        11004,
+        11005,
+        11006,
+        11007,
+        11008,
+        11009,
+        11010,
+        11011,
+        11012,
+        11013,
+        11014,
+        11015
+      ],
+      "val": [
+        12000,
+        12001,
+        12002,
+        12003,
+        12004,
+        12005,
+        12006,
+        12007
+      ],
+      "test": [
+        13000,
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006,
+        13007
+      ],
+      "calibration": 771001
+    },
+    "IC": "u(y)=-tanh[(rho_s/(2pi))*cos(y)],v(x)=delta*(sin(x+phi1)+a2*sin(2*x+phi2)); omega=dv/dx-du/dy",
+    "parameter_laws": {
+      "rho_s": [
+        20,
+        40
+      ],
+      "delta": [
+        0.025,
+        0.075
+      ],
+      "a2": [
+        0,
+        0.25
+      ],
+      "phi1": [
+        0,
+        6.283185307179586
+      ],
+      "phi2": [
+        0,
+        6.283185307179586
+      ]
+    },
+    "variable_parameters": "all independent Uniform; rho_s is layer slope, not fluid density",
+    "literature": "https://www.math.umd.edu/~tadmor/centpack/publications/files/KT-2D_Euler.ProcNAS97-centpack.pdf",
+    "disclosure": "Smooth periodic positive-viscosity variant of piecewise tanh unit-domain classic. Scaling x=2pi*X,t=2pi*tau keeps velocity and implies nu_large=2pi*nu_unit. Proposed nu_large=.005 =>nu_unit=.0007957747; differs from original thick-layer Euler and thin nu_unit5e-5. Smooth cos-tanh also changes outer layer tails.",
+    "feature_proposal": "Require layer coherent roll-up from both initial bands, not extra underresolution vortices. Report transverse KE growth and deformation vs linear diffusion; proposed transverse KE ratio>=4 and nonlinear/linear velocity difference>=.05, plus source-grounded vorticity topology inspection at several times, after numerical convergence."
+  },
+  "reference_grid": 128,
+  "reference_internal_dt": 0.001,
+  "normalization": "Raw physical velocity; train-only channel mean/std after split freeze. No test performance.",
+  "qualification_input_sha256": "0b6fdfb8dadad36921c5476aa18ca915a51116dc81b138af7c47e40415844236"
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "channel-relaxation-v1",
+  "case": "unidirectional channel relaxation toward Poiseuille",
+  "status": "FROZEN_BEFORE_GENERATION",
+  "frozen_utc": "2026-11-06T14:58:59.236754+00:00",
+  "PDE": "u_t=nu*u_yy+f;v=0;p constant",
+  "H": 2.0,
+  "domain": [
+    2.0,
+    2.0
+  ],
+  "rho": 1.0,
+  "nu": 0.001,
+  "force": 0.002,
+  "drag": 0,
+  "representation": "physical scalaru[N,T,1,Hnodes=33,Wreplicas=33], x redundant, never x-averaged model outputs",
+  "observation": "exact point values on nodaly linspace0..2 with32intervals; identical u(y) repeated at33periodic x locations, not33 independent samples",
+  "BC": "u(y0)=u(yH)=0; same explicit endpoint output parameterization for all models",
+  "grid_shape": [
+    33,
+    33
+  ],
+  "time": {
+    "T": 1000.0,
+    "dt": 1.25,
+    "saved_dt": 1.25,
+    "nframes": 801,
+    "history": 2,
+    "first_target_time": 2.5,
+    "windows_per_trajectory": 799,
+    "neural_substeps_per_prediction": 1
+  },
+  "IC": {
+    "law": "a1..a4 independent Uniform[-.1Usmax,.1Usmax] about same parabolicsteady; Usmax=fH\u00b2/(8nu)=1",
+    "modes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sampler": "numpy.default_rng(seed), PCG64, uniform(-.1U,.1U,size4)",
+    "numpy_version": "2.4.4",
+    "canonical_from_rest": "verification only, excluded from all split trajectories"
+  },
+  "split_seed_ids": {
+    "train": [
+      41000,
+      41001,
+      41002,
+      41003,
+      41004,
+      41005,
+      41006,
+      41007,
+      202611102000,
+      202611102001,
+      202611102002,
+      202611102003,
+      202611102004,
+      202611102005,
+      202611102006,
+      202611102007
+    ],
+    "val": [
+      42000,
+      42001,
+      42002,
+      42003,
+      202611102100,
+      202611102101,
+      202611102102,
+      202611102103
+    ],
+    "test": [
+      43000,
+      43001,
+      43002,
+      43003,
+      202611102200,
+      202611102201,
+      202611102202,
+      202611102203
+    ]
+  },
+  "calibration_seed_excluded": 731043,
+  "labels": "exact finite-sine solution, not numericalDS",
+  "normalization": "common scale sqrt(mean(train physicalu\u00b2)), no shift, trainonly",
+  "source_sha256": "dc32943aa10cbfa78ccc543490a489b683ab7c06d3afd65df54f24af0ffc04c3",
+  "prototype_evidence": [
+    "wall-channel-native-step-20261106",
+    "wall-channel-corners-and-native-contract-20261106",
+    "wall-channel-square-native-contract-20261106"
+  ],
+  "claim_boundary": "simple1D-in-2D analytic family, not general2Dwall/cavity capability",
+  "TEST_predictions": "NOT_RUN",
+  "expansion": {
+    "parent": "0DATA/generated/channel_relaxation_v1",
+    "original_IDs": {
+      "train": [
+        41000,
+        41001,
+        41002,
+        41003,
+        41004,
+        41005,
+        41006,
+        41007
+      ],
+      "val": [
+        42000,
+        42001,
+        42002,
+        42003
+      ],
+      "test": [
+        43000,
+        43001,
+        43002,
+        43003
+      ]
+    },
+    "new_IDs": {
+      "train": [
+        202611102000,
+        202611102001,
+        202611102002,
+        202611102003,
+        202611102004,
+        202611102005,
+        202611102006,
+        202611102007
+      ],
+      "val": [
+        202611102100,
+        202611102101,
+        202611102102,
+        202611102103
+      ],
+      "test": [
+        202611102200,
+        202611102201,
+        202611102202,
+        202611102203
+      ]
+    },
+    "original_test": "historically evaluated4, not newlyblind",
+    "new_test": "prefrozen4, no selection byprediction",
+    "seed_namespace": "rootapproved20261110 ICexpansion"
+  }
+}

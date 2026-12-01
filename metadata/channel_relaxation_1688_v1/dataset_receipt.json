@@ -1,0 +1,134 @@
+{
+  "status": "DATASET_READY",
+  "qualification": "BOUNDED_ANALYTIC_FAMILY_PASS",
+  "schema": "channel-relaxation-v1",
+  "protocol_sha256": "400729b3f251ea9dbc32c21020065c50d6da6d44877f03cec1ed69c11153348b",
+  "splits": {
+    "train": {
+      "path": "0DATA/generated/channel_relaxation_1688_v1/train.npz",
+      "sha256": "345552e540ec6eb9c5bb86d829b9b7099c664cd422e41344106a174af9635f6a",
+      "shape": [
+        16,
+        801,
+        1,
+        33,
+        33
+      ],
+      "ntraj": 16,
+      "nIC": 16,
+      "bytes": 1657512,
+      "original_subset_exact": true
+    },
+    "val": {
+      "path": "0DATA/generated/channel_relaxation_1688_v1/val.npz",
+      "sha256": "9ce4adca58f95578f494a7b79953addf66cc05efa16d2cc975d54c02aeb88df7",
+      "shape": [
+        8,
+        801,
+        1,
+        33,
+        33
+      ],
+      "ntraj": 8,
+      "nIC": 8,
+      "bytes": 831309,
+      "original_subset_exact": true
+    },
+    "test": {
+      "path": "0DATA/generated/channel_relaxation_1688_v1/test.npz",
+      "sha256": "2463a659d234470033789cff6f9767be78d1163a99c61468a0626b8bfbb43505",
+      "shape": [
+        8,
+        801,
+        1,
+        33,
+        33
+      ],
+      "ntraj": 8,
+      "nIC": 8,
+      "bytes": 837367,
+      "original_subset_exact": true
+    }
+  },
+  "normalizer": {
+    "scale": 0.7233316581409488,
+    "mean_shift": 0.0,
+    "source": "train only",
+    "definition": "common physicalvelocity RMS onoriginalphysicaldomain; cavity1984freefaces only",
+    "train_count": 16
+  },
+  "calibration": {
+    "seed": 731043,
+    "max_relative_u_error": 9.718709314987615e-06,
+    "candidate_gate": 0.001,
+    "not_in_splits": true
+  },
+  "one_mode_e_decay_time_check": true,
+  "body_wall_seconds": 0.5399798299913527,
+  "body_process_cpu_seconds": 0.36126273099999984,
+  "GPU_hours": 0,
+  "TEST_predictions": "NOT_RUN",
+  "limits": [
+    "Exact simple1D-in-2D scalar family, no general2Dwall/cavity claim",
+    "Only label integrity checked ontest, no model/statistical decisions fromtest",
+    "Canonicalstartuprest excluded, its earlynumerical error remainsseparate"
+  ],
+  "expansion": {
+    "parent": "0DATA/generated/channel_relaxation_v1",
+    "original_IDs": {
+      "train": [
+        41000,
+        41001,
+        41002,
+        41003,
+        41004,
+        41005,
+        41006,
+        41007
+      ],
+      "val": [
+        42000,
+        42001,
+        42002,
+        42003
+      ],
+      "test": [
+        43000,
+        43001,
+        43002,
+        43003
+      ]
+    },
+    "new_IDs": {
+      "train": [
+        202611102000,
+        202611102001,
+        202611102002,
+        202611102003,
+        202611102004,
+        202611102005,
+        202611102006,
+        202611102007
+      ],
+      "val": [
+        202611102100,
+        202611102101,
+        202611102102,
+        202611102103
+      ],
+      "test": [
+        202611102200,
+        202611102201,
+        202611102202,
+        202611102203
+      ]
+    },
+    "original_test": "historically evaluated4, not newlyblind",
+    "new_test": "prefrozen4, no selection byprediction",
+    "seed_namespace": "rootapproved20261110 ICexpansion"
+  },
+  "test_predictions": "NOT_RUN_FOR_NEWTRAINING",
+  "original_subset_exact": true,
+  "unique_parameters_and_initial_fields": 32,
+  "resource_receipt": "results/setup/expand1688_v1/resource_final.json"
+}
