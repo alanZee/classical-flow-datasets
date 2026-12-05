@@ -34,13 +34,13 @@ Body acceleration is given in x, y component order. Linear drag is zero in every
 |---|---|---|---:|---:|---|
 | [Kolmogorov flow (initial transient)](metadata/kolmogorov_small_v1/protocol.json) | Forced evolution from a random initial field | Doubly periodic | 0.002 | 500 | (sin(4y), 0) |
 | [Double shear layer](metadata/double_shear_smooth_viscous_v1/protocol.json) | Roll-up of perturbed viscous shear layers | Doubly periodic | 0.005 | 200 | (0, 0) |
-| [Decaying turbulence](metadata/decaying_broadband_ref256_v2/protocol.json) | Decay from a broadband random initial field | Doubly periodic | 0.005 | 200 | (0, 0) |
+| [Decaying turbulence](metadata/decaying_broadband_ref256_v2/protocol.json) | Decay from a broadband random initial field | Doubly periodic | 0.005 | Initial Re₀,p 10–33.3 (design range), solver Re 200 | (0, 0) |
 | [Vortex merger](metadata/periodic_gaussian_pair_t30_v2/protocol.json) | Interaction of co-rotating Gaussian vortices | Doubly periodic | 0.005 | 200 | (0, 0) |
-| [Taylor–Green vortex](metadata/tgv_1688_v1/protocol.json) | Analytical viscous decay of a periodic vortex pattern | Doubly periodic | 0.1 | 5.58–14.54 (initial) | (0, 0) |
+| [Taylor–Green vortex](metadata/tgv_1688_v1/protocol.json) | Analytical viscous decay of a periodic vortex pattern | Doubly periodic | 0.1 | Initial Re₀ 5.58–14.54 (released trajectories) | (0, 0) |
 | [Unsteady plane Poiseuille flow](metadata/channel_relaxation_1688_v1/protocol.json) | Unidirectional flow approaching a parabolic profile | Periodic in x, stationary no-slip y walls | 0.001 | 1000 | (0.002, 0) (constant pressure) |
 | [Lid-driven cavity](metadata/cavity_window05_1688_v1/protocol.json) | Transient flow driven by a lid moving in +x at unit speed | Impermeable walls, stationary no-slip sides and bottom, moving no-slip lid with impermeable corners | 0.01 | 100 | (0, 0) |
 
-The four numerically generated periodic cases use the reference equation convention Re = 1/ν. The Taylor–Green range is computed from the released initial amplitudes A using Re₀ = A/(ν k₀), with fundamental wavenumber k₀ = 1. Its amplitude sampling interval gives a nominal initial range of 5–15. The Poiseuille number uses the steady centerline speed Uc = 1 and channel half-height H/2 = 1. The cavity uses the unit lid speed and unit side length.
+The four numerically generated periodic cases use the solver parameter Re = 1/ν. In the two decay cases, Re₀ is based on the flow at t = 0. For decaying turbulence, Re₀,p = U₀/(ν kₚ), where U₀ is the initial RMS speed and kₚ is the initial spectral-envelope wavenumber parameter. The design range follows from U₀ in [0.5, 1] and kₚ in [6, 10]. For Taylor–Green, Re₀ = A₀/(ν k₀), where A₀ is the initial velocity amplitude and the fundamental wavenumber k₀ = 1. The nominal sampling range is 5–15. The Poiseuille number uses the steady centerline speed Uc = 1 and channel half-height H/2 = 1. The cavity uses the unit lid speed and unit side length.
 
 ## Provenance and code
 
